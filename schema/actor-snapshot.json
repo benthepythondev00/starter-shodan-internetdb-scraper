@@ -1,0 +1,93 @@
+{
+  "actor": {
+    "id": "VXFrLZAGyoS4kz5Bo",
+    "fullName": "benthepythondev/shodan-internetdb-scraper",
+    "title": "Shodan Internetdb Scraper",
+    "url": "https://apify.com/benthepythondev/shodan-internetdb-scraper"
+  },
+  "pricing": {
+    "apify-actor-start": {
+      "FREE": 5e-05,
+      "BRONZE": 4.5e-05,
+      "SILVER": 4.25e-05,
+      "GOLD": 4e-05,
+      "PLATINUM": 3.75e-05,
+      "DIAMOND": 3.5e-05
+    },
+    "apify-default-dataset-item": {
+      "FREE": 0.003,
+      "BRONZE": 0.0027,
+      "SILVER": 0.00255,
+      "GOLD": 0.0024,
+      "PLATINUM": 0.00225,
+      "DIAMOND": 0.0021
+    }
+  },
+  "storeOffer": "from $2.40 / 1,000 results",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 300,
+    "memoryMbytes": 512
+  },
+  "source": {
+    "endpoint": "https://internetdb.shodan.io/{ipAddress}",
+    "requestTimeoutSecs": 90,
+    "resultsPerRun": 1,
+    "maxResultsMin": 1,
+    "maxResultsMax": 1000,
+    "riskyPorts": [
+      21,
+      23,
+      445,
+      1433,
+      3389,
+      3306,
+      5432,
+      5900,
+      6379,
+      9200,
+      11211,
+      27017
+    ],
+    "webPorts": [
+      80,
+      443,
+      8080,
+      8443
+    ],
+    "maxIpsPerInvocation": 1000
+  },
+  "sampleRuns": {
+    "8.8.8.8": {
+      "runId": "zRbmq04Q2aG7oIVBa",
+      "datasetId": "ti1QlrtuH8rsMDWQl",
+      "startedAt": "2026-12-17T11:18:26.348Z",
+      "finishedAt": "2026-12-17T11:18:29.932Z",
+      "status": "SUCCEEDED",
+      "buildId": "TMm1cvsbBAJKWACzs",
+      "buildNumber": "1.0.1",
+      "rows": 1
+    },
+    "1.1.1.1": {
+      "runId": "KTJ4ffzAOqfglMbLF",
+      "datasetId": "c2pLNHtNnTGhWMEdi",
+      "startedAt": "2026-12-17T11:18:35.353Z",
+      "finishedAt": "2026-12-17T11:18:38.308Z",
+      "status": "SUCCEEDED",
+      "buildId": "TMm1cvsbBAJKWACzs",
+      "buildNumber": "1.0.1",
+      "rows": 1
+    },
+    "192.0.2.1": {
+      "runId": "sgeQlrLt3YHArujMR",
+      "datasetId": "uibNcvA7NoECGtBZK",
+      "startedAt": "2026-12-17T11:18:38.840Z",
+      "finishedAt": "2026-12-17T11:18:41.713Z",
+      "status": "FAILED",
+      "buildId": "TMm1cvsbBAJKWACzs",
+      "buildNumber": "1.0.1",
+      "rows": 0
+    }
+  },
+  "verifiedAt": "2026-12-17"
+}

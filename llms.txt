@@ -1,0 +1,58 @@
+# Shodan InternetDB Scraper Starter
+
+> Zero-dependency Python and Node.js CLI starter for the Shodan InternetDB Scraper Apify Actor. Inspects IPv4 and IPv6 hosts and returns structured JSON with ip_address, ports, hostnames, vulnerabilities, cpes, tags, source and scraped_at plus starter error, has_error, ip_version, port_count, has_ports, risky_ports, risky_port_count, has_risky_ports, web_ports, web_port_count, has_web_ports, hostname_count, cpe_count, tag_count, vulnerability_count, has_vulnerabilities, is_cloud, has_self_signed and run totals. Live sample runs returned rows for 8.8.8.8 and 1.1.1.1 and an error row for 192.0.2.1 on 2026-12-17.
+
+## Quick facts
+
+- Product: https://apify.com/benthepythondev/shodan-internetdb-scraper
+- Endpoint: POST https://api.apify.com/v2/acts/benthepythondev~shodan-internetdb-scraper/run-sync-get-dataset-items
+- Auth: Authorization: Bearer $APIFY_TOKEN (free token at https://console.apify.com/settings/integrations)
+- Input: {"ipAddress":"8.8.8.8","maxResults":1}; the Actor schema accepts one ipAddress per run and maxResults 1 to 1000 (default 3), but InternetDB returns one object per IP so one run saves at most one record
+- Price on Free plan: $0.00005 Actor Start per GB of memory (minimum one event) plus $0.003 per result ($3.00 per 1,000 results); Bronze $0.0027; Silver $0.00255; Gold $0.0024 ($2.40 per 1,000 from the Store page); Platinum $0.00225; Diamond $0.0021
+- Limits: one sequential Actor run per unique IP; the CLI caps a single invocation at 1,000 IPs; IPv4 and IPv6 accepted; request timeout 90 seconds with up to four retries on 408, 425, 429, 5xx and network errors
+- Source: GET https://internetdb.shodan.io/{ipAddress} with a benthepythondev Apify Actor User-Agent; no Shodan API key, browser or login; upstream 404 for an IP with no record fails that Actor run and the starter records an error row
+- Risky port filter: 21, 23, 445, 1433, 3389, 3306, 5432, 5900, 6379, 9200, 11211, 27017
+- Web port filter: 80, 443, 8080, 8443
+- Output: ip_address, ports, hostnames, vulnerabilities, cpes, tags, source, scraped_at
+- Derived fields: error, has_error, ip_version, port_count, has_ports, risky_ports, risky_port_count, has_risky_ports, web_ports, web_port_count, has_web_ports, hostname_count, cpe_count, tag_count, vulnerability_count, has_vulnerabilities, is_cloud, has_self_signed, records_returned, unique_ips, resolved_count, error_count, total_ports, unique_port_count, risky_ip_count, total_vulnerabilities, vulnerable_ip_count, cloud_ip_count, max_port_count, ipv4_count, ipv6_count
+- Last verified: 2026-12-17 against live actor VXFrLZAGyoS4kz5Bo, build 1.0.1 (TMm1cvsbBAJKWACzs), live runs zRbmq04Q2aG7oIVBa (dataset ti1QlrtuH8rsMDWQl), KTJ4ffzAOqfglMbLF (dataset c2pLNHtNnTGhWMEdi) and sgeQlrLt3YHArujMR (FAILED for 192.0.2.1)
+
+## Files
+
+- python/shodan_internetdb_cli.py: Python 3.9+ CLI, zero dependencies
+- node/shodan_internetdb_cli.mjs: Node.js 18+ CLI, zero dependencies
+- examples/sample-input.json: sample input list for 8.8.8.8, 1.1.1.1 and 192.0.2.1
+- examples/sample-output.json: two real rows and one real run-failed error row from live runs on 2026-12-17
+- skills/shodan-internetdb-scraper-starter/SKILL.md: Agent Skill for coding assistants
+- schema/input-schema.json, schema/dataset-schema.json, schema/output-schema.json: copies of the Actor schemas
+- schema/actor-snapshot.json: live identity, per-plan pricing, default run options and sample runs
+- docs/starter-research.md: live pricing, adjacent listings, source behavior, customer voice and verification notes
+- tests/test_starter.py: offline unit tests
+
+## Example input
+
+{"ips":["8.8.8.8","1.1.1.1","192.0.2.1"]}
+
+Each Actor request sends {"ipAddress":"<ip>","maxResults":1}.
+
+## Output fields
+
+ip_address, ports, hostnames, vulnerabilities, cpes, tags, source, scraped_at. The starter adds error, has_error, ip_version, port_count, has_ports, risky_ports, risky_port_count, has_risky_ports, web_ports, web_port_count, has_web_ports, hostname_count, cpe_count, tag_count, vulnerability_count, has_vulnerabilities, is_cloud, has_self_signed, records_returned, unique_ips, resolved_count, error_count, total_ports, unique_port_count, risky_ip_count, total_vulnerabilities, vulnerable_ip_count, cloud_ip_count, max_port_count, ipv4_count and ipv6_count.
+
+## Example commands
+
+python3 python/shodan_internetdb_cli.py --ip 8.8.8.8 --ip 1.1.1.1 --output hosts.json --csv hosts.csv
+node node/shodan_internetdb_cli.mjs --ips-file ips.txt --output hosts.json --csv hosts.csv
+python3 python/shodan_internetdb_cli.py --dry-run
+
+## Cost rule
+
+The starter sends maxTotalChargeUsd equal to ceil(memory / 1024) * $0.00005 + 1 * $0.003 per IP run and requests memory=512, where the run processes one IP. With the default input (one IP) the cap is $0.00305; three IPs cap at $0.00915; 1,000 IPs cap at $3.05. Use --max-charge to set a total ceiling across all runs; it is split evenly per run and floored to 5 decimals. Apify charges only for events actually recorded. Use --dry-run to inspect every request before spending.
+
+## Limits and data rights
+
+InternetDB returns one JSON object per IP, so the Actor saves at most one row per run and maxResults above 1 has no effect. Upstream HTTP 404 means the Actor run finishes FAILED and run-sync answers HTTP 400 run-failed; the starter saves an error row with the run ID and continues other IPs. A failed run still charged one apify-actor-start event in the observed 192.0.2.1 run. Data can lag live services and hostnames can reflect shared reverse DNS on cloud addresses. The Actor does not scan ports live, resolve DNS, fetch page bodies or inspect TLS. Only query IP addresses you own or are authorized to assess and respect Shodan's terms. Keep the run ID, dataset ID, build ID and observation time with reused rows.
+
+## Attribution
+
+Product: https://apify.com/benthepythondev/shodan-internetdb-scraper. Independent MIT-licensed starter, not an official Apify or Shodan product.

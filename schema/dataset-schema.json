@@ -1,0 +1,57 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Result results",
+      "transformation": {
+        "fields": [
+          "ip_address",
+          "ports",
+          "hostnames",
+          "vulnerabilities",
+          "cpes",
+          "tags",
+          "source",
+          "scraped_at"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "ip_address": {
+            "label": "Ip Address",
+            "format": "text"
+          },
+          "ports": {
+            "label": "Ports",
+            "format": "text"
+          },
+          "hostnames": {
+            "label": "Hostnames",
+            "format": "text"
+          },
+          "vulnerabilities": {
+            "label": "Vulnerabilities",
+            "format": "text"
+          },
+          "cpes": {
+            "label": "Cpes",
+            "format": "text"
+          },
+          "tags": {
+            "label": "Tags",
+            "format": "text"
+          },
+          "source": {
+            "label": "Source",
+            "format": "text"
+          },
+          "scraped_at": {
+            "label": "Scraped At",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

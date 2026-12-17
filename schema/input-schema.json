@@ -1,0 +1,26 @@
+{
+  "title": "Shodan Internetdb Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "ipAddress": {
+      "title": "IP address",
+      "type": "string",
+      "description": "Public IPv4 address to inspect.",
+      "editor": "textfield",
+      "default": "8.8.8.8",
+      "prefill": "8.8.8.8"
+    },
+    "maxResults": {
+      "title": "Maximum results",
+      "type": "integer",
+      "description": "Maximum records saved to the default dataset.",
+      "editor": "number",
+      "default": 3,
+      "prefill": 3,
+      "minimum": 1,
+      "maximum": 1000
+    }
+  },
+  "required": []
+}
